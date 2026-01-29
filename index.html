@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spin Wheel</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="main-content">
+            <div class="wheel-section">
+                <canvas id="wheelCanvas" width="500" height="500"></canvas>
+                <button id="spinBtn" class="spin-btn">SPIN</button>
+            </div>
+            
+            <div class="info-section">
+                <h2>Result</h2>
+                <p id="resultText">Click spin to start!</p>
+            </div>
+        </div>
+
+        <!-- Settings Menu -->
+        <div class="settings-btn-container">
+            <button id="settingsToggleBtn" class="settings-toggle">⚙️ Settings</button>
+        </div>
+
+        <div id="settingsPanel" class="settings-panel hidden">
+            <div class="settings-header">
+                <h3>Wheel Settings</h3>
+                <button id="closeSettings" class="close-btn">&times;</button>
+            </div>
+            
+            <div class="settings-content">
+                <!-- Wheel Colors -->
+                <div class="setting-group">
+                    <label for="wheelColor">Wheel Colors (comma-separated hex):</label>
+                    <input type="text" id="wheelColor" value="#FF6B6B,#4ECDC4,#45B7D1,#FFA07A,#98D8C8,#F7DC6F,#BB8FCE,#85C1E2">
+                </div>
+
+                <!-- Wheel Size -->
+                <div class="setting-group">
+                    <label for="wheelSize">Wheel Size:</label>
+                    <input type="range" id="wheelSize" min="200" max="600" value="500" step="10">
+                    <span id="wheelSizeValue">500px</span>
+                </div>
+
+                <!-- Spin Speed -->
+                <div class="setting-group">
+                    <label for="spinSpeed">Spin Speed (seconds):</label>
+                    <input type="range" id="spinSpeed" min="1" max="10" value="4" step="0.5">
+                    <span id="spinSpeedValue">4s</span>
+                </div>
+
+                <!-- Segments Count -->
+                <div class="setting-group">
+                    <label for="segmentsCount">Number of Segments:</label>
+                    <select id="segmentsCount">
+                        <option value="4">4</option>
+                        <option value="6">6</option>
+                        <option value="8" selected>8</option>
+                        <option value="10">10</option>
+                        <option value="12">12</option>
+                    </select>
+                </div>
+
+                <!-- Segment Labels -->
+                <div class="setting-group">
+                    <label for="segmentLabels">Segment Labels (comma-separated):</label>
+                    <textarea id="segmentLabels" rows="4">Prize 1,Prize 2,Prize 3,Prize 4,Prize 5,Prize 6,Prize 7,Prize 8</textarea>
+                </div>
+
+                <!-- Text Color -->
+                <div class="setting-group">
+                    <label for="textColor">Text Color:</label>
+                    <input type="color" id="textColor" value="#ffffff">
+                </div>
+
+                <!-- Text Size -->
+                <div class="setting-group">
+                    <label for="textSize">Text Size (pixels):</label>
+                    <input type="range" id="textSize" min="10" max="30" value="16" step="1">
+                    <span id="textSizeValue">16px</span>
+                </div>
+
+                <!-- Border Color -->
+                <div class="setting-group">
+                    <label for="borderColor">Border Color:</label>
+                    <input type="color" id="borderColor" value="#333333">
+                </div>
+
+                <!-- Border Width -->
+                <div class="setting-group">
+                    <label for="borderWidth">Border Width (pixels):</label>
+                    <input type="range" id="borderWidth" min="0" max="10" value="3" step="1">
+                    <span id="borderWidthValue">3px</span>
+                </div>
+
+                <!-- Background Color -->
+                <div class="setting-group">
+                    <label for="bgColor">Background Color:</label>
+                    <input type="color" id="bgColor" value="#f0f0f0">
+                </div>
+
+                <!-- Button Color -->
+                <div class="setting-group">
+                    <label for="btnColor">Spin Button Color:</label>
+                    <input type="color" id="btnColor" value="#FF6B6B">
+                </div>
+
+                <!-- Buttons -->
+                <div class="settings-buttons">
+                    <button id="applySettings" class="apply-btn">Apply Changes</button>
+                    <button id="resetSettings" class="reset-btn">Reset to Default</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
